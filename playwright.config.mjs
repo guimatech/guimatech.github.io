@@ -1,16 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const baseURL = `http://127.0.0.1:${process.env.PORT || 3000}`;
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL,
     trace: "on-first-retry",
   },
   webServer: {
     command: "npm run build && npm start",
-    url: "http://127.0.0.1:3000",
-    reuseExistingServer: true,
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
   },
   projects: [
     {
