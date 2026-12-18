@@ -17,29 +17,39 @@ function getCareerDuration(now) {
 }
 
 export default function CareerCounter({ labels }) {
-  const [duration, setDuration] = useState(() => getCareerDuration(new Date()));
+  const [duration, setDuration] = useState(null);
 
   useEffect(() => {
-    const timer = window.setInterval(
-      () => {
-        setDuration(getCareerDuration(new Date()));
-      },
-      60 * 60 * 1000,
-    );
+    function updateDuration() {
+      setDuration(getCareerDuration(new Date()));
+    }
 
-    return () => window.clearInterval(timer);
+    const frame = window.requestAnimationFrame(updateDuration);
+    const timer = window.setInterval(updateDuration, 60 * 60 * 1000);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+    };
   }, []);
 
   return (
     <div className="career-counter" aria-label={labels.careerLabel}>
-      <strong>
-        {duration.years}
-        <span> {labels.years}</span>
-      </strong>
-      <small>
-        {duration.months} {duration.months === 1 ? labels.month : labels.months}{" "}
-        {labels.since}
-      </small>
+      {duration ? (
+        <>
+          <strong>
+            {duration.years}
+            <span> {labels.years}</span>
+          </strong>
+          <small>
+            {duration.months}{" "}
+            {duration.months === 1 ? labels.month : labels.months}{" "}
+            {labels.since}
+          </small>
+        </>
+      ) : (
+        <small>{labels.since}</small>
+      )}
     </div>
   );
 }

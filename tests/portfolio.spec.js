@@ -161,6 +161,21 @@ test("switches languages and preserves the selection after reload", async ({
   ).toBe(true);
 });
 
+test("updates career duration and footer year independently of the build date", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2031-02-15T12:00:00Z"));
+  await page.goto("/");
+
+  await expect(page.getByLabel("Time working in programming")).toContainText(
+    "16 years",
+  );
+  await expect(page.getByLabel("Time working in programming")).toContainText(
+    "1 month since TopSoft",
+  );
+  await expect(page.locator("footer")).toContainText("2031");
+});
+
 test("maintains contact and footer contrast in both themes", async ({
   page,
 }) => {

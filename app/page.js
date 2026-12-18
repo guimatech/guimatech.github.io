@@ -178,6 +178,7 @@ function getServerLanguage() {
 
 export default function Home() {
   const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [year, setYear] = useState(null);
   const certificateDialog = useRef(null);
   const language = useSyncExternalStore(
     subscribeToLanguage,
@@ -189,6 +190,19 @@ export default function Home() {
   useEffect(() => {
     document.documentElement.lang = t.lang;
   }, [t.lang]);
+
+  useEffect(() => {
+    function updateYear() {
+      setYear(new Date().getFullYear());
+    }
+
+    const frame = window.requestAnimationFrame(updateYear);
+    const timer = window.setInterval(updateYear, 60 * 60 * 1000);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+    };
+  }, []);
 
   function changeLanguage(event) {
     window.localStorage.setItem("portfolio-language", event.target.value);
@@ -552,7 +566,7 @@ export default function Home() {
 
       <footer>
         <div className="shell footer-inner">
-          <span>© {new Date().getFullYear()} Lucas Guimarães</span>
+          <span>© {year ? `${year} ` : ""}Lucas Guimarães</span>
           <div>
             <a
               href="https://github.com/guimatech"
