@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import CareerCounter from "./career-counter";
 import ThemeToggle from "./theme-toggle";
@@ -177,6 +177,8 @@ function getServerLanguage() {
 }
 
 export default function Home() {
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const certificateDialog = useRef(null);
   const language = useSyncExternalStore(
     subscribeToLanguage,
     getLanguage,
@@ -191,6 +193,11 @@ export default function Home() {
   function changeLanguage(event) {
     window.localStorage.setItem("portfolio-language", event.target.value);
     window.dispatchEvent(new Event("portfolio-language-change"));
+  }
+
+  function openCertificate(certificate, index) {
+    setSelectedCertificate({ ...certificate, number: index + 1 });
+    certificateDialog.current.showModal();
   }
 
   return (
@@ -460,13 +467,12 @@ export default function Home() {
 
           <div className="certificates-grid">
             {certificates.map((certificate, index) => (
-              <a
+              <button
                 className="certificate-card"
-                href={certificate.src}
-                target="_blank"
-                rel="noreferrer"
+                type="button"
                 key={certificate.title}
                 aria-label={`${t.open} ${t.certificate} · ${index + 1}`}
+                onClick={() => openCertificate(certificate, index)}
               >
                 <Image
                   src={certificate.src}
@@ -478,11 +484,46 @@ export default function Home() {
                 />
                 <span>
                   {t.certificate} · {index + 1}
-                  <ArrowIcon />
+                  <span aria-hidden="true">＋</span>
                 </span>
-              </a>
+              </button>
             ))}
           </div>
+          <dialog
+            ref={certificateDialog}
+            className="certificate-dialog"
+            aria-label={
+              selectedCertificate
+                ? `${t.certificate} · ${selectedCertificate.number}`
+                : t.certificates
+            }
+            onClick={(event) => {
+              if (event.target === event.currentTarget) {
+                certificateDialog.current.close();
+              }
+            }}
+          >
+            <div className="certificate-dialog-content">
+              <button
+                className="certificate-dialog-close"
+                type="button"
+                aria-label={t.closeCertificate}
+                onClick={() => certificateDialog.current.close()}
+                autoFocus
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+              {selectedCertificate && (
+                <Image
+                  src={selectedCertificate.src}
+                  alt={`${t.certificate} · ${selectedCertificate.number}`}
+                  width={1280}
+                  height={1000}
+                  unoptimized
+                />
+              )}
+            </div>
+          </dialog>
         </section>
 
         <section className="contact-section">

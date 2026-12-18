@@ -34,7 +34,7 @@ test("renders the portfolio and switches theme", async ({ page }) => {
   );
 
   await expect(
-    page.getByRole("link", { name: "Open LinkedIn certificate · 1" }),
+    page.getByRole("button", { name: "Open LinkedIn certificate · 1" }),
   ).toBeVisible();
 });
 
@@ -44,14 +44,14 @@ test("loads AWS and certificate assets and keeps the technology label clear", as
   await page.goto("/");
 
   const aws = page.locator('.tech-rail img[src="/icons/aws.svg"]').first();
-  const certificate = page.getByRole("link", {
+  const certificate = page.getByRole("button", {
     name: "Open LinkedIn certificate · 4",
   });
-  await expect(certificate).toHaveAttribute(
-    "href",
+  await certificate.scrollIntoViewIfNeeded();
+  await expect(certificate.locator("img")).toHaveAttribute(
+    "src",
     "/certificates/certificate-4.png",
   );
-  await certificate.scrollIntoViewIfNeeded();
   await expect
     .poll(() =>
       certificate.locator("img").evaluate((image) => image.naturalWidth),
@@ -79,6 +79,46 @@ test("loads AWS and certificate assets and keeps the technology label clear", as
       "rail-scroll",
     );
   }
+});
+
+test("opens certificates in an accessible dialog without a new tab", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+
+  for (let number = 1; number <= 5; number++) {
+    const trigger = page.getByRole("button", {
+      name: `Open LinkedIn certificate · ${number}`,
+    });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", {
+      name: `LinkedIn certificate · ${number}`,
+    });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("img", { name: `LinkedIn certificate · ${number}` }),
+    ).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Close certificate" }),
+    ).toBeFocused();
+    expect(context.pages()).toHaveLength(1);
+    if (number === 1) {
+      await page.keyboard.press("Escape");
+    } else {
+      await dialog.getByRole("button", { name: "Close certificate" }).click();
+    }
+    await expect(dialog).not.toBeVisible();
+    await expect(trigger).toBeFocused();
+  }
+
+  await page
+    .getByRole("button", { name: "Open LinkedIn certificate · 1" })
+    .click();
+  await page.mouse.click(1, 1);
+  await expect(page.getByRole("dialog")).not.toBeVisible();
 });
 
 test("switches languages and preserves the selection after reload", async ({

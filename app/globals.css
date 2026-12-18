@@ -793,9 +793,14 @@ a {
 
 .certificate-card {
   overflow: hidden;
+  padding: 0;
   border: 1px solid var(--border-muted);
   border-radius: 8px;
   background: var(--canvas-subtle);
+  color: var(--fg-default);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   transition:
     border-color 180ms ease,
     box-shadow 180ms ease,
@@ -826,6 +831,57 @@ a {
   padding: 12px;
   font-size: 12px;
   font-weight: 700;
+}
+
+.certificate-card:focus-visible,
+.certificate-dialog-close:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 2px;
+}
+
+.certificate-dialog {
+  width: min(960px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--canvas-default);
+  color: var(--fg-default);
+  box-shadow: var(--shadow-large);
+}
+
+.certificate-dialog::backdrop {
+  background: rgb(1 4 9 / 75%);
+}
+
+.certificate-dialog-content {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.certificate-dialog-close {
+  justify-self: end;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--canvas-subtle);
+  color: var(--fg-default);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.certificate-dialog-content img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 116px);
+  object-fit: contain;
 }
 
 .writing-feature,
