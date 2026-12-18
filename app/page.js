@@ -274,6 +274,22 @@ export default function Home() {
                 <ArrowIcon />
               </a>
             </div>
+            <div className="resume-actions">
+              <a
+                className="button button-secondary"
+                href="/resumes/Lucas-Guimaraes-CV-Europe-EN.pdf"
+                download
+              >
+                {t.downloadResumeEnglish} <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                className="button button-secondary"
+                href="/resumes/Lucas-Guimaraes-Curriculo-Brasil-PT.pdf"
+                download
+              >
+                {t.downloadResumePortuguese} <span aria-hidden="true">↓</span>
+              </a>
+            </div>
           </div>
 
           <div className="profile-card">

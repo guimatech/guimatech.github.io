@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 test("renders the portfolio and switches theme", async ({ page }) => {
   await page.goto("/");
@@ -36,6 +37,47 @@ test("renders the portfolio and switches theme", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Open LinkedIn certificate · 1" }),
   ).toBeVisible();
+});
+
+test("downloads both localized resumes and translates their links", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/");
+
+  for (const [label, filename] of [
+    ["Download CV · English", "Lucas-Guimaraes-CV-Europe-EN.pdf"],
+    ["Download CV · Portuguese", "Lucas-Guimaraes-Curriculo-Brasil-PT.pdf"],
+  ]) {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: label }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe(filename);
+    expect(
+      (await readFile(await download.path())).subarray(0, 5).toString(),
+    ).toBe("%PDF-");
+  }
+
+  await page.getByRole("combobox", { name: "Language" }).selectOption("pt");
+  await expect(
+    page.getByRole("link", { name: "Baixar currículo · Inglês" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Baixar currículo · Português" }),
+  ).toBeVisible();
+  await page.getByRole("combobox", { name: "Idioma" }).selectOption("es");
+  await expect(
+    page.getByRole("link", { name: "Descargar CV · Inglés" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Descargar CV · Portugués" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });
 
 test("loads AWS and certificate assets and keeps the technology label clear", async ({
