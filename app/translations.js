@@ -15,8 +15,7 @@ export const translations = {
     heroSummary:
       "Backend, distributed systems and cloud specialist with experience modernizing critical platforms and leading teams in banking, fintech and telecom.",
     viewProjects: "View projects",
-    downloadResumeEnglish: "Download CV · English",
-    downloadResumePortuguese: "Download CV · Portuguese",
+    downloadResume: "Download CV",
     portrait: "Portrait of Lucas Guimarães",
     badge: "Architecture · Cloud · Backend",
     careerLabel: "Time working in programming",
@@ -125,8 +124,7 @@ export const translations = {
     heroSummary:
       "Especialista em backend, sistemas distribuídos e cloud, com experiência em modernizar plataformas críticas e liderar equipes em banking, fintech e telecom.",
     viewProjects: "Ver projetos",
-    downloadResumeEnglish: "Baixar currículo · Inglês",
-    downloadResumePortuguese: "Baixar currículo · Português",
+    downloadResume: "Baixar currículo",
     portrait: "Retrato de Lucas Guimarães",
     badge: "Arquitetura · Cloud · Backend",
     careerLabel: "Tempo de carreira em programação",
@@ -235,8 +233,7 @@ export const translations = {
     heroSummary:
       "Especialista en backend, sistemas distribuidos y cloud, con experiencia modernizando plataformas críticas y liderando equipos en banca, fintech y telecomunicaciones.",
     viewProjects: "Ver proyectos",
-    downloadResumeEnglish: "Descargar CV · Inglés",
-    downloadResumePortuguese: "Descargar CV · Portugués",
+    downloadResume: "Descargar CV",
     portrait: "Retrato de Lucas Guimarães",
     badge: "Arquitectura · Cloud · Backend",
     careerLabel: "Tiempo de carrera en programación",

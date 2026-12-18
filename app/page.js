@@ -6,6 +6,12 @@ import CareerCounter from "./career-counter";
 import ThemeToggle from "./theme-toggle";
 import { translations } from "./translations";
 
+const resumes = {
+  en: "/resumes/Lucas-Guimaraes-CV-Europe-EN.pdf",
+  pt: "/resumes/Lucas-Guimaraes-Curriculo-Brasil-PT.pdf",
+  es: "/resumes/Lucas-Guimaraes-CV-Espanol-ES.pdf",
+};
+
 const technologies = [
   {
     name: "Java",
@@ -277,17 +283,10 @@ export default function Home() {
             <div className="resume-actions">
               <a
                 className="button button-secondary"
-                href="/resumes/Lucas-Guimaraes-CV-Europe-EN.pdf"
+                href={resumes[language]}
                 download
               >
-                {t.downloadResumeEnglish} <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                className="button button-secondary"
-                href="/resumes/Lucas-Guimaraes-Curriculo-Brasil-PT.pdf"
-                download
-              >
-                {t.downloadResumePortuguese} <span aria-hidden="true">↓</span>
+                {t.downloadResume} <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>

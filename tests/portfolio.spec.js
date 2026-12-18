@@ -39,40 +39,34 @@ test("renders the portfolio and switches theme", async ({ page }) => {
   ).toBeVisible();
 });
 
-test("downloads both localized resumes and translates their links", async ({
-  page,
-}) => {
+test("downloads the resume for the selected language", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto("/");
 
-  for (const [label, filename] of [
-    ["Download CV · English", "Lucas-Guimaraes-CV-Europe-EN.pdf"],
-    ["Download CV · Portuguese", "Lucas-Guimaraes-Curriculo-Brasil-PT.pdf"],
+  for (const [language, label, filename] of [
+    ["en", "Download CV", "Lucas-Guimaraes-CV-Europe-EN.pdf"],
+    ["pt", "Baixar currículo", "Lucas-Guimaraes-Curriculo-Brasil-PT.pdf"],
+    ["es", "Descargar CV", "Lucas-Guimaraes-CV-Espanol-ES.pdf"],
   ]) {
+    if (language !== "en") {
+      await page.locator(".language-select").selectOption(language);
+      await expect(page.getByRole("link", { name: label })).toHaveAttribute(
+        "href",
+        `/resumes/${filename}`,
+      );
+      await page.reload();
+    }
+    await expect(page.locator(".resume-actions a")).toHaveCount(1);
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       page.getByRole("link", { name: label }).click(),
     ]);
     expect(download.suggestedFilename()).toBe(filename);
-    expect(
-      (await readFile(await download.path())).subarray(0, 5).toString(),
-    ).toBe("%PDF-");
+    const contents = await readFile(await download.path());
+    expect(contents.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(contents).toEqual(await readFile(`public/resumes/${filename}`));
   }
 
-  await page.getByRole("combobox", { name: "Language" }).selectOption("pt");
-  await expect(
-    page.getByRole("link", { name: "Baixar currículo · Inglês" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Baixar currículo · Português" }),
-  ).toBeVisible();
-  await page.getByRole("combobox", { name: "Idioma" }).selectOption("es");
-  await expect(
-    page.getByRole("link", { name: "Descargar CV · Inglés" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Descargar CV · Portugués" }),
-  ).toBeVisible();
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
