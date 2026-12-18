@@ -10,6 +10,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
+  workers: process.env.CI ? 2 : undefined,
   use: {
     baseURL,
     trace: "on-first-retry",
