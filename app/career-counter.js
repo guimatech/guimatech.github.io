@@ -16,7 +16,7 @@ function getCareerDuration(now) {
   return { years, months };
 }
 
-export default function CareerCounter() {
+export default function CareerCounter({ labels }) {
   const [duration, setDuration] = useState(() => getCareerDuration(new Date()));
 
   useEffect(() => {
@@ -31,17 +31,14 @@ export default function CareerCounter() {
   }, []);
 
   return (
-    <div
-      className="career-counter"
-      aria-label="Tempo de carreira em programação"
-    >
+    <div className="career-counter" aria-label={labels.careerLabel}>
       <strong>
         {duration.years}
-        <span> anos</span>
+        <span> {labels.years}</span>
       </strong>
       <small>
-        {duration.months} {duration.months === 1 ? "mês" : "meses"} desde
-        TopSoft
+        {duration.months} {duration.months === 1 ? labels.month : labels.months}{" "}
+        {labels.since}
       </small>
     </div>
   );

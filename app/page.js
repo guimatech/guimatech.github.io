@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import CareerCounter from "./career-counter";
 import ThemeToggle from "./theme-toggle";
+import { translations } from "./translations";
 
 const technologies = [
   {
@@ -25,7 +29,7 @@ const technologies = [
   },
   {
     name: "AWS",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    icon: "/icons/aws.svg",
   },
   {
     name: "Azure",
@@ -56,68 +60,42 @@ const technologies = [
 
 const experience = [
   {
-    period: "jul 2026 — atual",
     role: "Rockstar Developer · Senior Software Engineer",
     company: "Critical TechWorks · BMW Group",
-    description:
-      "Microserviços distribuídos e orientados a eventos para o ecossistema de veículos conectados, MQTT e automação de fábrica.",
-    highlight: "28M+ clientes",
   },
   {
-    period: "fev 2025 — jul 2026",
     role: "Senior Software Engineer",
     company: "Capgemini Engineering · Vodafone",
-    description:
-      "Cybersecurity Hub e portal interno para gestão de produtos, permissões e papéis em um ambiente financeiro e regulatório complexo.",
   },
   {
-    period: "set 2023 — fev 2025",
     role: "Tech Lead · Software Engineer",
     company: "NTT DATA · Serasa, Itaú",
-    description:
-      "Modernização de Delphi para Python/gRPC, migração de IaC para Terraform e lambdas para integração com mainframes.",
-    highlight: "10K+ clientes",
   },
   {
-    period: "abr 2022 — set 2023",
     role: "Software Engineer Specialist",
     company: "Dock",
-    description:
-      "BaaS para crédito e meios de pagamento, Gitflow, criptografia de dados sensíveis e melhoria dos pipelines de CI/CD.",
   },
 ];
 
 const projects = [
   {
     name: "Clone TabNews",
-    type: "Full-stack · Estudo",
-    description:
-      "Reconstrução da plataforma TabNews com Next.js, React, PostgreSQL, autenticação, e-mail e testes automatizados.",
     tech: ["Next.js", "React", "PostgreSQL", "Jest"],
     href: "https://github.com/guimatech/clone-tabnews",
   },
   {
     name: "Clone TabNews IA",
-    type: "IA · Experimento",
-    description:
-      "Evolução do TabNews com agentes de IA para explorar ferramentas, automação e fluxos de desenvolvimento assistido.",
     tech: ["Next.js", "React", "IA", "Vitest"],
     href: "https://github.com/guimatech/clone-tabnews-ia",
   },
   {
     name: "TalkTime",
-    type: "Aplicação full-stack",
-    description:
-      "Sistema de gestão legislativa com Next.js, PostgreSQL, interfaces administrativas, testes e distribuição desktop.",
     tech: ["Next.js", "PostgreSQL", "Tailwind", "Electron"],
     href: "https://github.com/guimatech/talktime",
     video: "https://youtu.be/S7AfmnLxnws?si=gSAYcxepo3MDMA8u",
   },
   {
     name: "Natixis Transaction Scheduler",
-    type: "Challenge · Backend",
-    description:
-      "API Java para agendamento de transações bancárias, cálculo de taxas e regras de domínio simulando um PSP.",
     tech: ["Java", "Spring", "REST", "Arquitetura"],
     href: "https://github.com/guimatech/natixis-transaction-scheduler",
   },
@@ -126,22 +104,22 @@ const projects = [
 const articles = [
   {
     title: "Como XP continua fazendo sentido na era dos agentes de IA",
-    date: "10 abr 2026",
+    date: "2026-04-10",
     href: "https://www.linkedin.com/pulse/como-xp-continua-fazendo-sentido-na-era-dos-agentes-de-guimarães--y9jbe/",
   },
   {
     title: "Trabalhar com TI vai além de lidar com o computador",
-    date: "6 maio 2020",
+    date: "2020-05-06",
     href: "https://www.linkedin.com/pulse/trabalhar-com-ti-vai-além-de-lidar-o-computador-lucas-guimarães-/",
   },
   {
     title: "Git para quando dá ruim",
-    date: "5 fev 2021",
+    date: "2021-02-05",
     href: "https://www.linkedin.com/pulse/git-para-quando-dá-ruim-lucas-guimarães-/",
   },
   {
     title: "Fluxo de trabalho no Scrum",
-    date: "5 maio 2019",
+    date: "2019-05-05",
     href: "https://www.linkedin.com/pulse/fluxo-de-trabalho-scrum-lucas-guimarães-/",
   },
 ];
@@ -161,7 +139,7 @@ const certificates = [
   },
   {
     title: "Certificação LinkedIn · 4",
-    src: "https://media.licdn.com/dms/image/v2/C4D2DAQGDECsSvaQG7w/profile-treasury-document-images_1280/profile-treasury-document-images_1280/1/1602621831499?e=1798675200&v=beta&t=vifCRKqTVZQG7w",
+    src: "/certificates/certificate-4.png",
   },
   {
     title: "Certificação LinkedIn · 5",
@@ -180,30 +158,70 @@ function ArrowIcon() {
   );
 }
 
+function subscribeToLanguage(callback) {
+  window.addEventListener("portfolio-language-change", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("portfolio-language-change", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getLanguage() {
+  const saved = window.localStorage.getItem("portfolio-language");
+  return Object.hasOwn(translations, saved) ? saved : "en";
+}
+
+function getServerLanguage() {
+  return "en";
+}
+
 export default function Home() {
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguage,
+    getServerLanguage,
+  );
+  const t = translations[language];
+
+  useEffect(() => {
+    document.documentElement.lang = t.lang;
+  }, [t.lang]);
+
+  function changeLanguage(event) {
+    window.localStorage.setItem("portfolio-language", event.target.value);
+    window.dispatchEvent(new Event("portfolio-language-change"));
+  }
+
   return (
     <>
       <header className="topbar">
-        <nav className="nav shell" aria-label="Navegação principal">
-          <a
-            className="brand"
-            href="#top"
-            aria-label="Lucas Guimarães — início"
-          >
+        <nav className="nav shell" aria-label={t.navigation}>
+          <a className="brand" href="#top" aria-label={t.home}>
             <span className="brand-mark">LG</span>
             <span>Lucas Guimarães</span>
           </a>
           <div className="nav-links">
-            <a href="#experience">Experiência</a>
-            <a href="#projects">Projetos</a>
-            <a href="#writing">Artigos</a>
+            <a href="#experience">{t.experienceNav}</a>
+            <a href="#projects">{t.projectsNav}</a>
+            <a href="#writing">{t.articlesNav}</a>
           </div>
-          <ThemeToggle />
+          <select
+            className="language-select"
+            aria-label={t.language}
+            value={language}
+            onChange={changeLanguage}
+          >
+            <option value="en">EN</option>
+            <option value="pt">PT</option>
+            <option value="es">ES</option>
+          </select>
+          <ThemeToggle labels={t} />
           <a
             className="nav-contact"
             href="mailto:guimaraes-lucas@outlook.com.br"
           >
-            Entrar em contato
+            {t.contactNav}
           </a>
         </nav>
       </header>
@@ -216,17 +234,13 @@ export default function Home() {
               Senior Backend Engineer · Portugal
             </p>
             <h1>
-              Construindo sistemas que
-              <span> escalam sem perder contexto.</span>
+              {t.heroStart}
+              <span>{t.heroEnd}</span>
             </h1>
-            <p className="hero-summary">
-              Especialista em backend, sistemas distribuídos e cloud, com
-              experiência em modernizar plataformas críticas e liderar equipes
-              em banking, fintech e telecom.
-            </p>
+            <p className="hero-summary">{t.heroSummary}</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
-                Ver projetos
+                {t.viewProjects}
                 <span aria-hidden="true">↓</span>
               </a>
               <a
@@ -246,77 +260,86 @@ export default function Home() {
               <Image
                 className="profile-photo"
                 src="/profile.png"
-                alt="Retrato de Lucas Guimarães"
+                alt={t.portrait}
                 width={300}
                 height={360}
                 priority
               />
-              <div className="profile-badge">Arquitetura · Cloud · Backend</div>
+              <div className="profile-badge">{t.badge}</div>
             </div>
-            <CareerCounter />
+            <CareerCounter labels={t} />
           </div>
         </section>
 
-        <section className="impact-strip" aria-label="Resultados profissionais">
+        <section className="impact-strip" aria-label={t.impactLabel}>
           <div className="shell impact-grid">
             <div>
               <strong>55M+</strong>
-              <span>clientes em plataformas de fraude</span>
+              <span>{t.impact[0]}</span>
             </div>
             <div>
               <strong>17–20%</strong>
-              <span>economia estimada em infraestrutura</span>
+              <span>{t.impact[1]}</span>
             </div>
             <div>
               <strong>300+</strong>
-              <span>clientes atendidos em soluções BaaS</span>
+              <span>{t.impact[2]}</span>
             </div>
             <div>
               <strong>10+</strong>
-              <span>anos construindo software</span>
+              <span>{t.impact[3]}</span>
             </div>
           </div>
         </section>
 
-        <section className="tech-section shell" aria-label="Tecnologias">
-          <p>Tecnologias e práticas</p>
-          <div className="tech-rail">
-            {[...technologies, ...technologies].map((technology, index) => (
-              <span key={`${technology}-${index}`}>
-                {technology.icon ? (
-                  <Image
-                    src={technology.icon}
-                    alt=""
-                    width="34"
-                    height="34"
-                    loading="lazy"
-                    unoptimized
-                  />
-                ) : null}
-                {technology.icon ? (
-                  <span className="tech-name">{technology.name}</span>
-                ) : (
-                  technology.name
-                )}
-                <i aria-hidden="true" />
-              </span>
-            ))}
+        <section className="tech-section shell" aria-label={t.techLabel}>
+          <p>{t.techTitle}</p>
+          <div className="tech-window">
+            <div className="tech-rail">
+              {[...technologies, ...technologies].map((technology, index) => (
+                <span
+                  key={`${technology.name}-${index}`}
+                  aria-hidden={index >= technologies.length ? true : undefined}
+                >
+                  {technology.icon ? (
+                    <Image
+                      className={
+                        technology.name === "AWS" ? "tech-icon-aws" : undefined
+                      }
+                      src={technology.icon}
+                      alt=""
+                      width="34"
+                      height="34"
+                      loading="lazy"
+                      unoptimized
+                    />
+                  ) : null}
+                  {technology.icon ? (
+                    <span className="tech-name">{technology.name}</span>
+                  ) : technology.name === "Microservices" ? (
+                    t.microservices
+                  ) : (
+                    technology.name
+                  )}
+                  <i aria-hidden="true" />
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="section shell" id="experience">
           <div className="section-heading">
-            <p className="eyebrow">Trajetória</p>
-            <h2>Experiência com impacto real.</h2>
+            <p className="eyebrow">{t.journey}</p>
+            <h2>{t.experienceTitle}</h2>
           </div>
 
           <div className="timeline">
-            {experience.map((item) => (
-              <article
-                className="timeline-item"
-                key={`${item.company}-${item.period}`}
-              >
-                <div className="timeline-period">{item.period}</div>
+            {experience.map((item, index) => (
+              <article className="timeline-item" key={item.company}>
+                <div className="timeline-period">
+                  {t.experience[index].period}
+                </div>
                 <div className="timeline-marker" />
                 <div className="timeline-content">
                   <div className="timeline-title">
@@ -324,11 +347,13 @@ export default function Home() {
                       <h3>{item.role}</h3>
                       <p>{item.company}</p>
                     </div>
-                    {item.highlight && (
-                      <span className="metric-label">{item.highlight}</span>
+                    {t.experience[index].highlight && (
+                      <span className="metric-label">
+                        {t.experience[index].highlight}
+                      </span>
                     )}
                   </div>
-                  <p>{item.description}</p>
+                  <p>{t.experience[index].description}</p>
                 </div>
               </article>
             ))}
@@ -339,15 +364,15 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading projects-heading">
               <div>
-                <p className="eyebrow">Código público</p>
-                <h2>Projetos selecionados.</h2>
+                <p className="eyebrow">{t.publicCode}</p>
+                <h2>{t.selectedProjects}</h2>
               </div>
               <a
                 href="https://github.com/guimatech"
                 target="_blank"
                 rel="noreferrer"
               >
-                Ver todos no GitHub <ArrowIcon />
+                {t.allGithub} <ArrowIcon />
               </a>
             </div>
 
@@ -355,12 +380,18 @@ export default function Home() {
               {projects.map((project, index) => (
                 <article className="project-card" key={project.name}>
                   <div className="project-number">0{index + 1}</div>
-                  <p className="project-type">{project.type}</p>
+                  <p className="project-type">{t.projects[index].type}</p>
                   <h3>{project.name}</h3>
-                  <p>{project.description}</p>
+                  <p>{t.projects[index].description}</p>
                   <div className="project-tech">
                     {project.tech.map((technology) => (
-                      <span key={technology}>{technology}</span>
+                      <span key={technology}>
+                        {technology === "IA"
+                          ? t.ai
+                          : technology === "Arquitetura"
+                            ? t.architecture
+                            : technology}
+                      </span>
                     ))}
                   </div>
                   <div className="project-actions">
@@ -371,14 +402,14 @@ export default function Home() {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        Ver vídeo <span aria-hidden="true">▶</span>
+                        {t.watchVideo} <span aria-hidden="true">▶</span>
                       </a>
                     ) : null}
                     <a
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Abrir ${project.name} no GitHub`}
+                      aria-label={`${t.openGithub} ${project.name}`}
                     >
                       <ArrowIcon />
                     </a>
@@ -391,24 +422,29 @@ export default function Home() {
 
         <section className="section writing shell" id="writing">
           <div className="section-heading">
-            <p className="eyebrow">Conhecimento compartilhado</p>
-            <h2>Artigos, mentoria e arquitetura.</h2>
+            <p className="eyebrow">{t.sharedKnowledge}</p>
+            <h2>{t.writingTitle}</h2>
           </div>
 
           <div className="articles-grid">
             {articles.map((article, index) => (
               <article className="article-card" key={article.href}>
                 <div className="article-number">0{index + 1}</div>
-                <p>LinkedIn · Artigo</p>
-                <h3>{article.title}</h3>
-                <span>{article.date}</span>
+                <p>{t.articleLabel}</p>
+                <h3>{t.articles[index]}</h3>
+                <span>
+                  {new Intl.DateTimeFormat(t.lang, {
+                    dateStyle: "medium",
+                    timeZone: "UTC",
+                  }).format(new Date(`${article.date}T00:00:00Z`))}
+                </span>
                 <a
                   href={article.href}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Ler ${article.title}`}
+                  aria-label={`${t.readArticle}: ${t.articles[index]}`}
                 >
-                  Ler artigo <ArrowIcon />
+                  {t.readArticle} <ArrowIcon />
                 </a>
               </article>
             ))}
@@ -416,10 +452,10 @@ export default function Home() {
 
           <div className="certificates-heading">
             <div>
-              <p className="eyebrow">Certificados</p>
-              <h3>Aprendizado contínuo.</h3>
+              <p className="eyebrow">{t.certificates}</p>
+              <h3>{t.learning}</h3>
             </div>
-            <p>Formação técnica e profissional registrada no LinkedIn.</p>
+            <p>{t.certificateIntro}</p>
           </div>
 
           <div className="certificates-grid">
@@ -430,18 +466,18 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
                 key={certificate.title}
-                aria-label={`Abrir ${certificate.title}`}
+                aria-label={`${t.open} ${t.certificate} · ${index + 1}`}
               >
                 <Image
                   src={certificate.src}
-                  alt={certificate.title}
+                  alt={`${t.certificate} · ${index + 1}`}
                   loading="lazy"
                   width={400}
                   height={300}
                   unoptimized
                 />
                 <span>
-                  {certificate.title}
+                  {t.certificate} · {index + 1}
                   <ArrowIcon />
                 </span>
               </a>
@@ -451,14 +487,14 @@ export default function Home() {
 
         <section className="contact-section">
           <div className="shell contact-inner">
-            <p className="eyebrow">Vamos conversar</p>
-            <h2>Tem um sistema complexo que precisa evoluir?</h2>
+            <p className="eyebrow">{t.letsTalk}</p>
+            <h2>{t.contactTitle}</h2>
             <div className="contact-actions">
               <a
                 className="button button-primary"
                 href="mailto:guimaraes-lucas@outlook.com.br"
               >
-                Enviar e-mail
+                {t.email}
               </a>
               <a
                 className="button button-secondary"

@@ -3,12 +3,12 @@ import "./globals.css";
 export const metadata = {
   title: "Lucas Guimarães | Senior Backend Engineer",
   description:
-    "Portfólio de Lucas Guimarães, engenheiro de software especialista em sistemas distribuídos, cloud, microserviços e plataformas de alto impacto.",
+    "Lucas Guimarães is a backend engineer specializing in distributed systems, cloud, microservices and high-impact platforms.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

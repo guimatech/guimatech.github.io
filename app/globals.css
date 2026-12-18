@@ -142,6 +142,24 @@ a {
   background: var(--canvas-subtle);
 }
 
+.language-select {
+  min-height: 34px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background: var(--canvas-default);
+  color: var(--fg-default);
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.language-select:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 2px;
+}
+
 .theme-toggle {
   display: grid;
   width: 34px;
@@ -387,6 +405,18 @@ a {
   text-transform: uppercase;
 }
 
+.tech-window {
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+
 .tech-rail {
   display: flex;
   width: max-content;
@@ -413,6 +443,12 @@ a {
 
 :root[data-theme="dark"] .tech-rail img {
   filter: saturate(0.85) brightness(0.92);
+}
+
+.tech-rail .tech-icon-aws {
+  border-radius: 4px;
+  background: #fff;
+  padding: 3px;
 }
 
 .tech-rail .tech-name {
@@ -635,7 +671,7 @@ a {
 
 .project-actions a:hover {
   background: var(--neutral-emphasis-plus);
-  color: #fff;
+  color: var(--canvas-default);
 }
 
 .project-actions .video-link {
@@ -851,7 +887,7 @@ a {
 
 .contact-section {
   border-top: 1px solid #30363d;
-  background: var(--neutral-emphasis-plus);
+  background: #24292f;
   color: #fff;
 }
 
@@ -886,7 +922,7 @@ a {
 
 footer {
   border-top: 1px solid #30363d;
-  background: var(--neutral-emphasis-plus);
+  background: #24292f;
   color: #b1bac4;
 }
 
@@ -943,6 +979,7 @@ footer {
 
   .nav {
     min-height: 60px;
+    gap: 8px;
   }
 
   .nav-links {

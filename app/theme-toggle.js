@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ labels }) {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
@@ -37,10 +37,8 @@ export default function ThemeToggle() {
       className="theme-toggle"
       type="button"
       onClick={toggleTheme}
-      aria-label={
-        theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"
-      }
-      title={theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"}
+      aria-label={theme === "light" ? labels.darkMode : labels.lightMode}
+      title={theme === "light" ? labels.darkMode : labels.lightMode}
     >
       {theme === "light" ? (
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
