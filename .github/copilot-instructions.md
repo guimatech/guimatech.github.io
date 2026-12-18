@@ -16,6 +16,8 @@
 - `npm install`: install dependencies.
 - `npm run dev`: start the local development server.
 - `npm run build`: create the production build.
+- `GITHUB_PAGES=true npm run build`: export the static GitHub Pages site to `out/`.
+- `PLAYWRIGHT_STATIC=true npm run test:e2e`: test the already-built static export.
 - `npm start`: serve the production build.
 - `npm run lint`: run ESLint for the full application.
 - `npm run format:check`: verify Prettier formatting.
@@ -35,6 +37,8 @@
   programming-career duration from the TopSoft start date of January 2015.
 - `app/globals.css` contains the complete responsive visual system and animations.
 - `public/profile.png` is the profile photo used by the hero.
+- `.github/workflows/pages.yml` tests and deploys a static export on pushes to
+  `master`. `GITHUB_PAGES=true` enables export mode without changing Vercel builds.
 
 ## Repository conventions
 

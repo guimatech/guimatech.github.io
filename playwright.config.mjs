@@ -1,6 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const baseURL = `http://127.0.0.1:${process.env.PORT || 3000}`;
+const staticExport = process.env.PLAYWRIGHT_STATIC === "true";
+const port = Number(process.env.PORT || (staticExport ? 8000 : 3000));
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error("PORT must be an integer between 1 and 65535");
+}
+const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
   testDir: "./tests",
@@ -10,7 +15,9 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: "npm run build && npm start",
+    command: staticExport
+      ? `python3 -m http.server ${port} --directory out --bind 127.0.0.1`
+      : "npm run build && npm start",
     url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
