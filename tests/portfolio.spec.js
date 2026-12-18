@@ -21,4 +21,15 @@ test("renders the portfolio and switches theme", async ({ page }) => {
     "target",
     "_blank",
   );
+
+  await expect(
+    page.getByRole("link", { name: "Ler Git para quando dá ruim" }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/pulse/git-para-quando-dá-ruim-lucas-guimarães-/",
+  );
+
+  await expect(
+    page.getByRole("link", { name: "Abrir Certificação LinkedIn · 1" }),
+  ).toBeVisible();
 });

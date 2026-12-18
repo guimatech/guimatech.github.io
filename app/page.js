@@ -123,6 +123,52 @@ const projects = [
   },
 ];
 
+const articles = [
+  {
+    title: "Como XP continua fazendo sentido na era dos agentes de IA",
+    date: "10 abr 2026",
+    href: "https://www.linkedin.com/pulse/como-xp-continua-fazendo-sentido-na-era-dos-agentes-de-guimarães--y9jbe/",
+  },
+  {
+    title: "Trabalhar com TI vai além de lidar com o computador",
+    date: "6 maio 2020",
+    href: "https://www.linkedin.com/pulse/trabalhar-com-ti-vai-além-de-lidar-o-computador-lucas-guimarães-/",
+  },
+  {
+    title: "Git para quando dá ruim",
+    date: "5 fev 2021",
+    href: "https://www.linkedin.com/pulse/git-para-quando-dá-ruim-lucas-guimarães-/",
+  },
+  {
+    title: "Fluxo de trabalho no Scrum",
+    date: "5 maio 2019",
+    href: "https://www.linkedin.com/pulse/fluxo-de-trabalho-scrum-lucas-guimarães-/",
+  },
+];
+
+const certificates = [
+  {
+    title: "Certificação LinkedIn · 1",
+    src: "/certificates/certificate-1.jpg",
+  },
+  {
+    title: "Certificação LinkedIn · 2",
+    src: "/certificates/certificate-2.jpg",
+  },
+  {
+    title: "Certificação LinkedIn · 3",
+    src: "/certificates/certificate-3.jpg",
+  },
+  {
+    title: "Certificação LinkedIn · 4",
+    src: "https://media.licdn.com/dms/image/v2/C4D2DAQGDECsSvaQG7w/profile-treasury-document-images_1280/profile-treasury-document-images_1280/1/1602621831499?e=1798675200&v=beta&t=vifCRKqTVZQG7w",
+  },
+  {
+    title: "Certificação LinkedIn · 5",
+    src: "/certificates/certificate-5.jpg",
+  },
+];
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -349,34 +395,57 @@ export default function Home() {
             <h2>Artigos, mentoria e arquitetura.</h2>
           </div>
 
-          <div className="writing-grid">
-            <article className="writing-feature">
-              <p>Blog técnico</p>
-              <h3>
-                Ideias sobre engenharia, arquitetura e evolução profissional.
-              </h3>
+          <div className="articles-grid">
+            {articles.map((article, index) => (
+              <article className="article-card" key={article.href}>
+                <div className="article-number">0{index + 1}</div>
+                <p>LinkedIn · Artigo</p>
+                <h3>{article.title}</h3>
+                <span>{article.date}</span>
+                <a
+                  href={article.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Ler ${article.title}`}
+                >
+                  Ler artigo <ArrowIcon />
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <div className="certificates-heading">
+            <div>
+              <p className="eyebrow">Certificados</p>
+              <h3>Aprendizado contínuo.</h3>
+            </div>
+            <p>Formação técnica e profissional registrada no LinkedIn.</p>
+          </div>
+
+          <div className="certificates-grid">
+            {certificates.map((certificate, index) => (
               <a
-                href="https://guimaraes-lucas.com.br/"
+                className="certificate-card"
+                href={certificate.src}
                 target="_blank"
                 rel="noreferrer"
+                key={certificate.title}
+                aria-label={`Abrir ${certificate.title}`}
               >
-                Visitar o blog <ArrowIcon />
+                <Image
+                  src={certificate.src}
+                  alt={certificate.title}
+                  loading="lazy"
+                  width={400}
+                  height={300}
+                  unoptimized
+                />
+                <span>
+                  {certificate.title}
+                  <ArrowIcon />
+                </span>
               </a>
-            </article>
-            <article className="education-card">
-              <p>Formação contínua</p>
-              <h3>MBA Full Cycle Architecture</h3>
-              <span>Software Architecture · 2023—2025</span>
-              <h3>MBA Projetos de Aplicações Móveis</h3>
-              <span>IGTI · 2017—2018</span>
-            </article>
-            <article className="education-card">
-              <p>Comunidade</p>
-              <h3>TDC · Clean Code</h3>
-              <span>Palestra para centenas de profissionais</span>
-              <h3>Mentoria</h3>
-              <span>Juniors, trainees e equipes de engenharia</span>
-            </article>
+            ))}
           </div>
         </section>
 
